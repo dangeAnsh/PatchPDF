@@ -1,12 +1,16 @@
 {
-  "name": "PDF Patcher",
-  "short_name": "PDF Patcher",
-  "description": "Fix typos, redact, and sign PDFs locally in your browser.",
+  "name": "PatchPDF — Fix Typos, Redact & Sign Locally",
+  "short_name": "PatchPDF",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0B1120",
-  "theme_color": "#0B1120",
+  "orientation": "any",
+  "theme_color": "#ffffff",
+  "background_color": "#ffffff",
   "icons": [
-    { "src": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='32' fill='%230B1120'/><text x='96' y='128' font-size='100' text-anchor='middle' fill='%233b82f6'>P</text></svg>", "sizes": "192x192", "type": "image/svg+xml" }
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cg transform='translate(16 16)'%3E%3Cpath d='M0 0 h224 v224 h-224 z' fill='%23ffffff'/%3E%3Cpath d='M20 20 L204 204 L20 204 Z' fill='%230b69ff' stroke='%23ffffff' stroke-width='8' stroke-linejoin='round'/%3E%3Ctext x='120' y='134' text-anchor='middle' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='110' font-weight='700' fill='%23ffffff'%3EP%3C/text%3E%3C/g%3E%3C/svg%3E",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
   ]
 }
