@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1120" />
+  <title>PDF Patcher — Fix Typos, Redact & Sign Locally</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">📄</span>
+      <span class="title">PDF Patcher</span>
+    </div>
+    <div class="privacy-badge">0 Bytes Uploaded • Local Only</div>
+    <div class="nav-group">
+      <button id="prevPage" class="icon-btn" aria-label="Previous page">‹</button>
+      <span id="pageInfo" class="page-info">0 / 0</span>
+      <button id="nextPage" class="icon-btn" aria-label="Next page">›</button>
+    </div>
+    <div class="zoom-group">
+      <button id="zoomOut" class="icon-btn">−</button>
+      <span id="zoomLabel">100%</span>
+      <button id="zoomIn" class="icon-btn">+</button>
+    </div>
+    <button id="undoBtn" class="icon-btn" title="Undo (Ctrl/Cmd+Z)">↶</button>
+    <button id="exportBtn" class="cta-btn">Export PDF</button>
+  </header>
+
+  <main class="stage" id="stage">
+    <div id="dropzone" class="dropzone">
+      <div class="drop-card">
+        <div class="drop-icon">📁</div>
+        <h2>Drop a PDF here</h2>
+        <p>or tap to open a file from your device</p>
+        <div class="drop-actions">
+          <button id="openFileBtn" class="cta-btn">Open PDF</button>
+          <button id="sampleBtn" class="secondary-btn">Load Sample PDF</button>
+        </div>
+        <p class="privacy-note">100% local — nothing is uploaded. Works offline.</p>
+      </div>
+    </div>
+    <input type="file" id="fileInput" accept="application/pdf" hidden />
+
+    <div id="viewer" class="viewer hidden">
+      <div id="pageWrap" class="page-wrap">
+        <canvas id="pdfCanvas"></canvas>
+        <div id="overlayLayer" class="overlay-layer"></div>
+        <div id="loupe" class="loupe hidden"></div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="dock" id="dock">
+    <button class="tool-btn active" data-tool="patch" title="Smart Patch">
+      <span class="tool-icon">🩹</span><span class="tool-label">Smart Patch</span>
+    </button>
+    <button class="tool-btn" data-tool="text" title="Add Text">
+      <span class="tool-icon">T</span><span class="tool-label">Add Text</span>
+    </button>
+    <button class="tool-btn" data-tool="redact" title="True Redact">
+      <span class="tool-icon">⬛</span><span class="tool-label">True Redact</span>
+    </button>
+    <button class="tool-btn" data-tool="sign" title="Sign">
+      <span class="tool-icon">✍️</span><span class="tool-label">Sign</span>
+    </button>
+  </nav>
+
+  <div id="formatBar" class="format-bar hidden">
+    <select id="fontFamily">
+      <option value="Helvetica">Helvetica</option>
+      <option value="Times-Roman">Times</option>
+      <option value="Courier">Courier</option>
+    </select>
+    <button id="boldBtn" class="fmt-btn">B</button>
+    <button id="sizeDown" class="fmt-btn">−</button>
+    <span id="sizeLabel">12</span>
+    <button id="sizeUp" class="fmt-btn">+</button>
+    <input type="color" id="textColor" value="#000000" title="Text color" />
+    <input type="color" id="fillColor" value="#ffffff" title="Patch fill color" />
+    <button id="deleteOverlay" class="fmt-btn danger">Delete</button>
+  </div>
+
+  <div id="sigModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Draw Signature</h3>
+        <button id="closeSig" class="icon-btn">✕</button>
+      </div>
+      <canvas id="sigCanvas" width="500" height="200"></canvas>
+      <div class="modal-actions">
+        <button id="clearSig" class="secondary-btn">Clear</button>
+        <button id="saveSig" class="cta-btn">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
