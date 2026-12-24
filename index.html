@@ -3,43 +3,82 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0B1120" />
-  <title>PDF Patcher — Fix Typos, Redact & Sign Locally</title>
+  <meta name="theme-color" content="#ffffff" />
+  <title>PatchPDF — Fix Typos, Redact & Sign Locally</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <span class="logo">📄</span>
-      <span class="title">PDF Patcher</span>
+      <span class="logo">
+        <img src="patchpdf-icon.svg" alt="PatchPDF" width="40" height="40" />
+      </span>
+      <span class="title">PatchPDF</span>
+      <button id="privacyPill" class="privacy-badge" title="Your PDF stays in this browser. Nothing is uploaded. Works offline.">
+        <span class="dot" aria-hidden="true"></span>
+        <span>0 Bytes Uploaded &nbsp;•&nbsp; Local Only</span>
+      </button>
     </div>
-    <div class="privacy-badge">0 Bytes Uploaded • Local Only</div>
+
     <div class="nav-group">
-      <button id="prevPage" class="icon-btn" aria-label="Previous page">‹</button>
+      <button id="prevPage" class="icon-btn" aria-label="Previous page">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
       <span id="pageInfo" class="page-info">0 / 0</span>
-      <button id="nextPage" class="icon-btn" aria-label="Next page">›</button>
+      <button id="nextPage" class="icon-btn" aria-label="Next page">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
     </div>
+
     <div class="zoom-group">
-      <button id="zoomOut" class="icon-btn">−</button>
-      <span id="zoomLabel">100%</span>
-      <button id="zoomIn" class="icon-btn">+</button>
+      <button id="zoomOut" class="icon-btn" aria-label="Zoom out">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <span id="zoomLabel" class="zoom-label">100%</span>
+      <button id="zoomIn" class="icon-btn" aria-label="Zoom in">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <button id="fitWidthBtn" class="icon-btn" title="Fit width" aria-label="Fit width">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>
+      </button>
     </div>
-    <button id="undoBtn" class="icon-btn" title="Undo (Ctrl/Cmd+Z)">↶</button>
-    <button id="exportBtn" class="cta-btn">Export PDF</button>
+
+    <div class="actions-group">
+      <button id="undoBtn" class="icon-btn" title="Undo (Ctrl/Cmd+Z)" aria-label="Undo">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+      </button>
+      <button id="redoBtn" class="icon-btn" title="Redo (Ctrl/Cmd+Y)" aria-label="Redo">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.13-9.36L23 10"/></svg>
+      </button>
+      <button id="themeToggle" class="icon-btn" title="Switch theme (Light / Dark)" aria-pressed="false" aria-label="Toggle theme">
+        <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button id="exportBtn" class="cta-btn">Export PDF</button>
+    </div>
   </header>
 
   <main class="stage" id="stage">
     <div id="dropzone" class="dropzone">
       <div class="drop-card">
-        <div class="drop-icon">📁</div>
+        <div class="drop-icon">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+        </div>
         <h2>Drop a PDF here</h2>
         <p>or tap to open a file from your device</p>
         <div class="drop-actions">
           <button id="openFileBtn" class="cta-btn">Open PDF</button>
           <button id="sampleBtn" class="secondary-btn">Load Sample PDF</button>
         </div>
-        <p class="privacy-note">100% local — nothing is uploaded. Works offline.</p>
+        <div class="drop-hint">
+          <span class="privacy-note">100% local — nothing is uploaded. Works offline.</span>
+          <span class="clipboard-hint">or press <kbd>Ctrl+V</kbd> / <kbd>⌘V</kbd> to paste a PDF from clipboard</span>
+        </div>
       </div>
     </div>
     <input type="file" id="fileInput" accept="application/pdf" hidden />
@@ -54,19 +93,72 @@
   </main>
 
   <nav class="dock" id="dock">
-    <button class="tool-btn active" data-tool="patch" title="Smart Patch">
-      <span class="tool-icon">🩹</span><span class="tool-label">Smart Patch</span>
+    <button class="tool-btn active" data-tool="patch" title="Smart Patch" disabled>
+      <span class="tool-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+          <path d="M19 10v1a7 7 0 0 1-7 7h-1"/>
+          <path d="M12 13v4"/>
+        </svg>
+      </span>
+      <span class="tool-label">Smart Patch</span>
     </button>
-    <button class="tool-btn" data-tool="text" title="Add Text">
-      <span class="tool-icon">T</span><span class="tool-label">Add Text</span>
+    <button class="tool-btn" data-tool="text" title="Add Text" disabled>
+      <span class="tool-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="4 7 4 4 20 4 20 7"/>
+          <line x1="9" y1="20" x2="15" y2="20"/>
+          <line x1="12" y1="4" x2="12" y2="20"/>
+        </svg>
+      </span>
+      <span class="tool-label">Add Text</span>
     </button>
-    <button class="tool-btn" data-tool="redact" title="True Redact">
-      <span class="tool-icon">⬛</span><span class="tool-label">True Redact</span>
+    <button class="tool-btn" data-tool="redact" title="True Redact" disabled>
+      <span class="tool-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17.5 2.5a2.12 2.12 0 0 1 3 3L12 14.5l-4.3 2.2a2.12 2.12 0 0 1-3-3L4 5"/>
+          <path d="M16 3.02A6 6 0 0 0 5 14"/>
+        </svg>
+      </span>
+      <span class="tool-label">True Redact</span>
     </button>
-    <button class="tool-btn" data-tool="sign" title="Sign">
-      <span class="tool-icon">✍️</span><span class="tool-label">Sign</span>
+    <button class="tool-btn" data-tool="sign" title="Sign" disabled>
+      <span class="tool-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m2 20 1-1h3l9-9"/>
+          <path d="m16 6 2 2-2 2"/>
+          <path d="M16 10h4"/>
+        </svg>
+      </span>
+      <span class="tool-label">Sign</span>
+    </button>
+    <div class="stamp-gap"></div>
+    <button id="stampBtn" class="tool-btn stamp-btn" title="Place a quick stamp" disabled>
+      <span class="tool-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 4h16v4H4z"/>
+          <path d="M4 10h16"/>
+          <path d="M8 16h8"/>
+        </svg>
+      </span>
+      <span class="tool-label">Stamp</span>
     </button>
   </nav>
+
+  <div id="stampPopover" class="stamp-popover hidden" role="menu">
+    <div class="stamp-item" data-stamp="check">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      <span>Approved</span>
+    </div>
+    <div class="stamp-item" data-stamp="cross">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      <span>Rejected</span>
+    </div>
+    <div class="stamp-item" data-stamp="date">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Today's Date</span>
+    </div>
+  </div>
 
   <div id="formatBar" class="format-bar hidden">
     <select id="fontFamily">
@@ -74,30 +166,55 @@
       <option value="Times-Roman">Times</option>
       <option value="Courier">Courier</option>
     </select>
-    <button id="boldBtn" class="fmt-btn">B</button>
-    <button id="sizeDown" class="fmt-btn">−</button>
-    <span id="sizeLabel">12</span>
-    <button id="sizeUp" class="fmt-btn">+</button>
-    <input type="color" id="textColor" value="#000000" title="Text color" />
-    <input type="color" id="fillColor" value="#ffffff" title="Patch fill color" />
-    <button id="deleteOverlay" class="fmt-btn danger">Delete</button>
+    <button id="boldBtn" class="fmt-btn" title="Bold" aria-pressed="false">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M10 4H4v16h16V4H10z M14 4h2v16h-2z"/></svg>
+    </button>
+    <button id="sizeDown" class="fmt-btn" title="Smaller text" aria-label="Smaller text">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+    <span id="sizeLabel" class="size-label">12</span>
+    <button id="sizeUp" class="fmt-btn" title="Larger text" aria-label="Larger text">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+    <div class="color-picker">
+      <label class="color-swatch" title="Text color">
+        <input type="color" id="textColor" value="#000000" title="Text color" />
+        <span class="swatch-mark" aria-hidden="true">A</span>
+      </label>
+      <label class="color-swatch" title="Patch fill">
+        <input type="color" id="fillColor" value="#ffffff" title="Patch fill color" />
+        <span class="swatch-mark" aria-hidden="true">■</span>
+      </label>
+    </div>
+    <button id="deleteOverlay" class="fmt-btn danger" title="Delete selected" aria-label="Delete selected">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+    </button>
   </div>
 
   <div id="sigModal" class="modal hidden">
     <div class="modal-card">
       <div class="modal-header">
         <h3>Draw Signature</h3>
-        <button id="closeSig" class="icon-btn">✕</button>
+        <button id="closeSig" class="icon-btn" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
       <canvas id="sigCanvas" width="500" height="200"></canvas>
       <div class="modal-actions">
         <button id="clearSig" class="secondary-btn">Clear</button>
+        <label class="keep-sig" title="Save this signature on this device so you don't have to redraw it next time.">
+          <input type="checkbox" id="keepSig" />
+          <span>Remember on this device</span>
+        </label>
         <button id="saveSig" class="cta-btn">Save</button>
+      </div>
+      <div class="modal-foot">
+        <button id="clearSavedSig" class="link-btn">Clear saved signature</button>
       </div>
     </div>
   </div>
 
-  <div id="toast" class="toast hidden"></div>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
