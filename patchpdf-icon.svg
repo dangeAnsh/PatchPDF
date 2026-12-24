@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <g transform="translate(16 16)">
+    <path d="M0 0 h224 v224 h-224 z" fill="#ffffff"/>
+    <path d="M20 20 L204 204 L20 204 Z" fill="#0b69ff" stroke="#ffffff" stroke-width="8" stroke-linejoin="round"/>
+    <text x="120" y="134" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="110" font-weight="700" fill="#ffffff">P</text>
+  </g>
+</svg>
